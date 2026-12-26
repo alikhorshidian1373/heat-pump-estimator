@@ -1,0 +1,297 @@
+{
+ "model1": "Random forest",
+ "model2": "LightGBM",
+ "M1": {
+  "Level 1": [
+   "T_out",
+   "Tmin_era5",
+   "Tmax_era5",
+   "solar_kwh_m2",
+   "RH_era5",
+   "wind_era5",
+   "doy_sin",
+   "doy_cos",
+   "latitude",
+   "longitude",
+   "floor_area",
+   "age_code",
+   "prop_detached",
+   "prop_semi_or_end",
+   "prop_mid_terrace",
+   "prop_bungalow",
+   "prop_other"
+  ],
+  "Level 2": [
+   "T_out",
+   "Tmin_era5",
+   "Tmax_era5",
+   "solar_kwh_m2",
+   "RH_era5",
+   "wind_era5",
+   "doy_sin",
+   "doy_cos",
+   "latitude",
+   "longitude",
+   "floor_area",
+   "age_code",
+   "prop_detached",
+   "prop_semi_or_end",
+   "prop_mid_terrace",
+   "prop_bungalow",
+   "prop_other",
+   "heat_loss",
+   "heat_loss_w_per_m2",
+   "flow_temp",
+   "design_temp_fixed",
+   "hp_output",
+   "oversizing_ratio",
+   "emit_new_rad",
+   "emit_old_rad",
+   "emit_ufh",
+   "emit_fancoil",
+   "emit_unknown",
+   "ref_R290",
+   "ref_R32",
+   "ref_other"
+  ]
+ },
+ "M2": {
+  "Level 1": [
+   "T_out",
+   "Tmin_era5",
+   "Tmax_era5",
+   "solar_kwh_m2",
+   "RH_era5",
+   "wind_era5",
+   "doy_sin",
+   "doy_cos",
+   "latitude",
+   "longitude",
+   "floor_area",
+   "age_code",
+   "prop_detached",
+   "prop_semi_or_end",
+   "prop_mid_terrace",
+   "prop_bungalow",
+   "prop_other",
+   "heat_kwh",
+   "heat_per_m2"
+  ],
+  "Level 2": [
+   "T_out",
+   "Tmin_era5",
+   "Tmax_era5",
+   "solar_kwh_m2",
+   "RH_era5",
+   "wind_era5",
+   "doy_sin",
+   "doy_cos",
+   "latitude",
+   "longitude",
+   "floor_area",
+   "age_code",
+   "prop_detached",
+   "prop_semi_or_end",
+   "prop_mid_terrace",
+   "prop_bungalow",
+   "prop_other",
+   "heat_kwh",
+   "heat_per_m2",
+   "heat_loss",
+   "heat_loss_w_per_m2",
+   "flow_temp",
+   "design_temp_fixed",
+   "hp_output",
+   "oversizing_ratio",
+   "emit_new_rad",
+   "emit_old_rad",
+   "emit_ufh",
+   "emit_fancoil",
+   "emit_unknown",
+   "ref_R290",
+   "ref_R32",
+   "ref_other",
+   "flow_ideal_L2",
+   "carnot_L2",
+   "load_ratio"
+  ]
+ },
+ "B1": {
+  "Level 1": [
+   "hdd",
+   "area_hdd",
+   "area_solar"
+  ],
+  "Level 2": [
+   "design_dd_L2",
+   "hl_solar"
+  ]
+ },
+ "excluded_homes": {
+  "700": "metering problem: electricity without heat on some days"
+ },
+ "n_homes": 219,
+ "n_days": 133510,
+ "data_date": "2026-12-15",
+ "heat_model": {
+  "Level 1": "Hybrid (physics + RF)",
+  "Level 2": "Random forest"
+ },
+ "install": {
+  "levels": [
+   "Level 2"
+  ],
+  "numeric": {
+   "dhw_target_temperature": 50.0
+  },
+  "categorical": {
+   "space_heat_control_type": [
+    "pure weather compensation, no room influence",
+    "weather compensation with a little room influence",
+    "weather compensation with simple set point control"
+   ],
+   "dhw_control_type": [
+    "daily scheduled heat up of tank",
+    "twice daily scheduled heat up of tank",
+    "automatic top up of tank if temperature drops by 6-10c"
+   ],
+   "legionella_frequency": [
+    "disabled",
+    "weekly"
+   ]
+  },
+  "columns": [
+   "space_heat_control_type_pure_weather_compensation__no_",
+   "space_heat_control_type_weather_compensation_with_a_li",
+   "space_heat_control_type_weather_compensation_with_simp",
+   "dhw_control_type_daily_scheduled_heat_up_of_tan",
+   "dhw_control_type_twice_daily_scheduled_heat_up_",
+   "dhw_control_type_automatic_top_up_of_tank_if_te",
+   "dhw_target_temperature",
+   "legionella_frequency_disabled",
+   "legionella_frequency_weekly"
+  ],
+  "numeric_ranges": {
+   "dhw_target_temperature": {
+    "min": 40.0,
+    "5%": 43.0,
+    "95%": 55.0,
+    "max": 65.0
+   }
+  }
+ },
+ "version": "0.5.0",
+ "typical_spf": 4.08,
+ "n_other_property": 0,
+ "days_per_home_median": 597,
+ "tested": {
+  "Level 1": {
+   "heat_error_%": 17.817,
+   "elec_error_%": 20.333,
+   "elec_R2": 0.668,
+   "spf_error_%": 7.701,
+   "bias_%": 0.686,
+   "inside_80_%": 82.192,
+   "width_80_%": 87.127,
+   "inside_90_%": 90.411,
+   "width_90_%": 114.541
+  },
+  "Level 2": {
+   "heat_error_%": 18.244,
+   "elec_error_%": 19.861,
+   "elec_R2": 0.695,
+   "spf_error_%": 6.748,
+   "bias_%": 1.401,
+   "inside_80_%": 81.279,
+   "width_80_%": 81.329,
+   "inside_90_%": 91.781,
+   "width_90_%": 103.606
+  }
+ },
+ "indoor": {
+  "scale_low": 0.532,
+  "measured_pct_per_degree": 6.51,
+  "measured_ci_95": [
+   2.98,
+   10.16
+  ],
+  "physics_pct_per_degree": 12.23,
+  "n_homes": 208,
+  "cleaning": "days 10 to 30 C; homes: >=30 heating days, std >= 0.1 C, slope with outdoor <= 0.3, mean 15 to 26 C"
+ },
+ "cop_target": "elec_per_heat",
+ "height_correction": true,
+ "known_heights": {
+  "53.48_-2.24": 11.0
+ },
+ "efficiency_bias_pct": [
+  -1,
+  3
+ ],
+ "tested_splits": {
+  "Level 1": {
+   "heat_error_%": [
+    17.8,
+    19.6,
+    20.2
+   ],
+   "elec_error_%": [
+    20.3,
+    20.1,
+    20.6
+   ],
+   "inside_80_%": [
+    82.2,
+    81.7,
+    83.1
+   ],
+   "width_80_%": [
+    87.1,
+    86.7,
+    77.9
+   ],
+   "inside_90_%": [
+    90.4,
+    90.4,
+    91.8
+   ],
+   "width_90_%": [
+    114.5,
+    110.6,
+    119.4
+   ]
+  },
+  "Level 2": {
+   "heat_error_%": [
+    18.2,
+    18.0,
+    17.6
+   ],
+   "elec_error_%": [
+    19.9,
+    18.9,
+    19.8
+   ],
+   "inside_80_%": [
+    81.3,
+    80.4,
+    79.5
+   ],
+   "width_80_%": [
+    81.3,
+    79.3,
+    83.5
+   ],
+   "inside_90_%": [
+    91.8,
+    92.2,
+    91.8
+   ],
+   "width_90_%": [
+    103.6,
+    101.9,
+    104.9
+   ]
+  }
+ }
+}

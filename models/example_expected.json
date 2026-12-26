@@ -1,0 +1,75 @@
+[
+ {
+  "level": "Level 1",
+  "home": {
+   "latitude": 53.48,
+   "longitude": -2.24,
+   "floor_area": 100,
+   "age": "1940-1982",
+   "property": "semi_or_end",
+   "heat_loss": 6.0,
+   "flow_temp": 45,
+   "design_temp": -3,
+   "hp_output": 7,
+   "emitters": [
+    "new_rad"
+   ],
+   "refrigerant": "R290"
+  },
+  "higher_by_m": 11.0,
+  "heat": 11586.7,
+  "elec": 3071.0,
+  "lower_80": 1857.4,
+  "upper_80": 4972.6
+ },
+ {
+  "level": "Level 2",
+  "home": {
+   "latitude": 53.48,
+   "longitude": -2.24,
+   "floor_area": 100,
+   "age": "1940-1982",
+   "property": "semi_or_end",
+   "heat_loss": 6.0,
+   "flow_temp": 45,
+   "design_temp": -3,
+   "hp_output": 7,
+   "emitters": [
+    "new_rad"
+   ],
+   "refrigerant": "R290"
+  },
+  "higher_by_m": 11.0,
+  "heat": 12853.6,
+  "elec": 3348.8,
+  "lower_80": 2218.4,
+  "upper_80": 4548.3
+ },
+ {
+  "level": "Level 2",
+  "home": {
+   "latitude": 53.48,
+   "longitude": -2.24,
+   "floor_area": 100,
+   "age": "1940-1982",
+   "property": "semi_or_end",
+   "heat_loss": 6.0,
+   "flow_temp": 45,
+   "design_temp": -3,
+   "hp_output": 7,
+   "emitters": [
+    "new_rad"
+   ],
+   "refrigerant": "R290",
+   "space_heat_control_type": "pure weather compensation",
+   "dhw_control_type": "daily scheduled",
+   "dhw_target_temperature": 50,
+   "legionella_frequency": "weekly"
+  },
+  "higher_by_m": 11.0,
+  "heat": 12853.6,
+  "elec": 3190.3,
+  "lower_80": 2113.4,
+  "upper_80": 4333.1
+ }
+]
