@@ -76,7 +76,8 @@ h1 {font-weight: 680; letter-spacing: -0.02em; margin-bottom: 0.2rem;}
 .hp-card.hp-cost {border-top: 4px solid #3C8D5A;}
 .hp-label {font-size: 0.83rem; color: #52606D; text-transform: uppercase; letter-spacing: 0.04em;}
 .hp-value {font-size: 2.0rem; font-weight: 700; color: #1F2933; line-height: 1.15; margin-top: 4px;}
-.hp-unit {font-size: 1.0rem; font-weight: 500; color: #52606D; margin-left: 4px;}
+.hp-unit {display: inline-block; white-space: nowrap; font-size: 1.0rem; font-weight: 500; color: #52606D;
+          margin-left: 4px;}
 .hp-range {font-size: 0.86rem; color: #52606D; margin-top: 6px;}
 .hp-hero {background: #F3F7FB; border-radius: 14px; padding: 14px 18px; margin: 14px 0 6px 0;
           color: #1F2933; font-size: 1.0rem; line-height: 1.55;}
@@ -85,6 +86,13 @@ h1 {font-weight: 680; letter-spacing: -0.02em; margin-bottom: 0.2rem;}
 .hp-small-value {font-size: 1.12rem; font-weight: 680; color: #1F2933; margin-top: 4px;}
 .hp-step {font-size: 0.95rem; line-height: 1.6; color: #1F2933; padding-bottom: 8px;}
 .hp-foot {color: #6B7785; font-size: 0.8rem; border-top: 1px solid #E1E7EE; margin-top: 2.5rem; padding-top: 0.8rem;}
+@media (min-width: 641px) and (max-width: 1250px) {
+  .hp-card {min-height: 172px; padding: 14px 14px 12px 14px;}
+  .hp-value {font-size: 1.75rem;}
+  .hp-unit {display: block; margin-left: 0; font-size: 0.92rem;}
+  .hp-label {font-size: 0.78rem;}
+  .hp-small {min-height: 158px;}
+}
 </style>
 ''', unsafe_allow_html=True)
 
@@ -592,6 +600,10 @@ The ranges come from testing the models on homes they had never seen.
                 sd = res['settings']
                 for name in dict.fromkeys(sd['setting']):
                     st.markdown('**' + SETTING_TITLES.get(name, name) + '**')
+                    if name in ('legionella_frequency', 'dhw_target_temperature'):
+                        st.caption('Safety first: hot water temperature and the legionella cycle protect against legionella '
+                                   'bacteria. Do not lower or switch them off just to save electricity. Ask your '
+                                   'installer.')
                     st.altair_chart(setting_chart(sd[sd['setting'] == name]), width='stretch')
 
         with tabs[3]:
