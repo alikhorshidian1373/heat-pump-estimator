@@ -4,7 +4,7 @@ How much heat does a UK home need, and how much electricity would an air source 
 answers both for a typical year of local weather, with an honest range, using machine learning models trained on
 219 UK homes with heat and electricity meters on their heat pumps.
 
-Live site: *(https://heat-pump-estimator.streamlit.app)*
+Live site: *https://heat-pump-estimator.streamlit.app*
 
 ## What the user gets
 
