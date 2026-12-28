@@ -135,7 +135,7 @@
  "data_date": "2026-12-15",
  "heat_model": {
   "Level 1": "Hybrid (physics + RF)",
-  "Level 2": "Random forest"
+  "Level 2": "Hybrid (physics + RF)"
  },
  "install": {
   "levels": [
@@ -180,7 +180,7 @@
    }
   }
  },
- "version": "0.5.0",
+ "version": "0.6.0",
  "typical_spf": 4.08,
  "n_other_property": 0,
  "days_per_home_median": 597,
@@ -188,7 +188,7 @@
   "Level 1": {
    "heat_error_%": 17.817,
    "elec_error_%": 20.333,
-   "elec_R2": 0.668,
+   "elec_R2": 0.497,
    "spf_error_%": 7.701,
    "bias_%": 0.686,
    "inside_80_%": 82.192,
@@ -197,25 +197,25 @@
    "width_90_%": 114.541
   },
   "Level 2": {
-   "heat_error_%": 18.244,
-   "elec_error_%": 19.861,
-   "elec_R2": 0.695,
-   "spf_error_%": 6.748,
-   "bias_%": 1.401,
-   "inside_80_%": 81.279,
-   "width_80_%": 81.329,
-   "inside_90_%": 91.781,
-   "width_90_%": 103.606
+   "heat_error_%": 17.512,
+   "elec_error_%": 18.753,
+   "elec_R2": 0.594,
+   "spf_error_%": 6.648,
+   "bias_%": 0.489,
+   "inside_80_%": 82.648,
+   "width_80_%": 73.192,
+   "inside_90_%": 93.607,
+   "width_90_%": 101.713
   }
  },
  "indoor": {
-  "scale_low": 0.532,
-  "measured_pct_per_degree": 6.51,
+  "scale_low": 0.556,
+  "measured_pct_per_degree": 6.85,
   "measured_ci_95": [
-   2.98,
-   10.16
+   3.45,
+   10.36
   ],
-  "physics_pct_per_degree": 12.23,
+  "physics_pct_per_degree": 12.31,
   "n_homes": 208,
   "cleaning": "days 10 to 30 C; homes: >=30 heating days, std >= 0.1 C, slope with outdoor <= 0.3, mean 15 to 26 C"
  },
@@ -225,8 +225,8 @@
   "53.48_-2.24": 11.0
  },
  "efficiency_bias_pct": [
-  -1,
-  3
+  -5,
+  2
  ],
  "tested_splits": {
   "Level 1": {
@@ -263,34 +263,34 @@
   },
   "Level 2": {
    "heat_error_%": [
-    18.2,
-    18.0,
+    17.5,
+    18.4,
     17.6
    ],
    "elec_error_%": [
-    19.9,
-    18.9,
-    19.8
+    18.8,
+    18.1,
+    17.8
    ],
    "inside_80_%": [
-    81.3,
-    80.4,
-    79.5
+    82.6,
+    82.6,
+    81.3
    ],
    "width_80_%": [
-    81.3,
-    79.3,
-    83.5
+    73.2,
+    78.3,
+    73.5
    ],
    "inside_90_%": [
+    93.6,
     91.8,
-    92.2,
-    91.8
+    91.3
    ],
    "width_90_%": [
-    103.6,
-    101.9,
-    104.9
+    101.7,
+    97.9,
+    99.0
    ]
   }
  }

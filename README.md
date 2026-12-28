@@ -28,7 +28,7 @@ controls and hot water settings can be added.
 | Data | 219 UK homes with air source heat pumps on HeatpumpMonitor.org, 133,510 home-days (on average about 1.7 years per home), downloaded on 15 December 2026. |
 | Which homes | Approved (MID) meters, at least 330 days in the last year, no data quality flag, a complete design description, a room temperature sensor. Hybrid systems, systems with a backup heater and one home with a metering problem were left out. |
 | Weather | ERA5 daily weather for 2016 to 2025 via Open-Meteo, at the centre of the 0.25 degree grid cell of the home (the same rule as for the monitored homes). The temperature is moved to the height of the home (0.65 °C colder per 100 m). |
-| Heat model | Level 1: physics degree-day model corrected by a random forest. Level 2: random forest. |
+| Heat model | Physics degree-day model corrected by a random forest, at both levels. |
 | Efficiency model | LightGBM, which learns the daily electricity per unit of heat (the inverse of the COP), using weather, home, design, the day's heat and, at Level 2, controls and hot water settings. |
 | Electricity | Daily heat / daily efficiency, summed for each year, averaged over 2016 to 2025. |
 | Ranges | Each home was predicted by models that had never seen it (5 groups of homes). The ranges are the spread of those errors, separately for small, medium and large homes. |
@@ -38,6 +38,8 @@ controls and hot water settings can be added.
 
 Every home was predicted by models that had never seen it. The typical error of yearly electricity per home is about
 20%, and the 80% range holds for about 8 in 10 homes. All numbers are in `models/MODEL_CARD.md`.
+
+Version 0.6 (December 2026) corrected the Level 2 heat model, which gave too little heat on days below about 2 °C.
 
 ## Limits
 
@@ -100,7 +102,7 @@ hpm_tool.print_report(result, 'My home')
 | File | Content |
 |---|---|
 | `app.py` | The web app (Streamlit) |
-| `hpm_tool.py` | The prediction library (version 0.5) |
+| `hpm_tool.py` | The prediction library (version 0.6) |
 | `models/` | Trained models, model card, settings, interval factors and the ranges of the training data |
 | `weather_cache/` | Saved weather for the example home, so the example works offline |
 | `tests/test_example.py` | Offline check that the models give the expected numbers |

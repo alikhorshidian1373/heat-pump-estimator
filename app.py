@@ -630,8 +630,8 @@ were used; hybrid systems and systems with a backup heater were left out.
 
 **Models.** Two models work together, day by day:
 
-- **Heat:** with the home only (Level 1), a physics degree-day model corrected by a random forest; with the design
-  (Level 2), a random forest.
+- **Heat:** a physics degree-day model (colder day, more heat) that a random forest corrects.
+  With the design (Level 2), it also uses the heat loss and the other design details.
 - **Efficiency (COP):** LightGBM, which learns the electricity per unit of heat from the weather, the home, the design
   and the day's heat.
 - **Electricity** = heat / efficiency, summed over each year of 2016 to 2025 and averaged.

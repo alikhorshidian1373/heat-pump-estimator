@@ -1,6 +1,9 @@
 """
 hpm_tool: predict heat pump heat, electricity and SPF for a home before installation.
 
+Version 0.6, December 2026:
+- The heat model of both levels is a physics (degree-day) model that a random forest corrects. Before, the Level 2
+  heat model was a random forest alone, which stopped rising below about 2 C.
 Version 0.5, December 2026:
 - Height of the home: a note when the home is much higher or lower than the point of the weather data. Models trained
   on height-corrected weather (settings: height_correction) get the temperature at the height of the home.
@@ -33,7 +36,7 @@ import joblib
 import requests
 import matplotlib.pyplot as plt
 
-VERSION = '0.5.0'
+VERSION = '0.6.0'
 API_URL = 'https://archive-api.open-meteo.com/v1/archive'
 WEATHER_YEARS = list(range(2016, 2026))
 PAST_SPF = 2.81      # mean measured SPF (H4), Electrification of Heat trial 2020 to 2023, 428 air source heat pumps
